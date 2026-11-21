@@ -1,0 +1,18 @@
+[package]
+name = "w3o-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Reader and writer for Warcraft III object collections (.w3o)"
+license = "CC0-1.0"
+
+[[bin]]
+name = "w3o-rs"
+path = "src/main.rs"
+
+[lib]
+name = "w3o_rs"
+path = "src/lib.rs"
+
+[dependencies]
+parser-rs = { path = "../parser-rs" }
+w3abdhqtu-rs = { path = "../w3abdhqtu-rs" }
