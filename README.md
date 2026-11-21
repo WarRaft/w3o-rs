@@ -30,6 +30,32 @@ if let Some(units) = collection.get(w3abdhqtu_rs::Kind::Unit) {
 }
 ```
 
+## Text
+
+`text::to_text` and `text::from_text`, each kind with its metadata: a
+`[w3o]` section, then each kind's text form (`w3abdhqtu-rs`) from its
+section, one after another:
+
+```ini
+[w3o]
+version=1
+
+[w3u]
+version=2
+
+[h000]
+_parent=hfoo
+unam="Footman Captain"
+
+[w3t]
+version=2
+```
+
+`text::blocks` splits the text at the kinds' sections, keeping each
+line's number, so an editor checks and hints each block with its kind's
+metadata. A kind left out isn't in the collection; each kind comes once.
+Through text, every map's collection at hand reads back (103).
+
 ## CLI
 
 ```sh

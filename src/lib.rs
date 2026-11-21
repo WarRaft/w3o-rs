@@ -15,6 +15,8 @@
 //! Each kind's data is read and written by `w3abdhqtu-rs`, as its own
 //! file would be.
 
+pub mod text;
+
 use parser_rs::bin::{Reader, Writer};
 pub use parser_rs::{BinError, BinResult};
 use w3abdhqtu_rs::{Kind, ObjectData};
