@@ -64,7 +64,7 @@ fn kind_of(line: &str) -> Option<Kind> {
 
 /// Splits the text at its kinds' sections.
 pub fn blocks(text: &str) -> Vec<Block> {
-    let lines: Vec<&str> = text.split('\n').collect();
+    let lines: Vec<&str> = parser_rs::lines::split(text).collect();
     let mut starts: Vec<(usize, Option<Kind>)> = vec![(0, None)];
     for (n, line) in lines.iter().enumerate() {
         if let Some(kind) = kind_of(line) {
