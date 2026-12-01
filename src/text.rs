@@ -114,7 +114,7 @@ pub fn from_text<'a>(text: &str, meta: impl Fn(Kind) -> &'a Metadata) -> Result<
 
 /// What's wrong with the header block.
 pub fn header(text: &str) -> Vec<ParseError> {
-    let doc = bni_rs::parse(text);
+    let doc = bni_rs::parse_text(text);
     let mut errors = doc.errors.clone();
     let at = |line: usize, m: String| ParseError::at(m, line, 1);
     match doc.sections.as_slice() {
