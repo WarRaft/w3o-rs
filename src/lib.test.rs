@@ -69,9 +69,8 @@ fn corpus() {
         let back = parse(&c.to_bytes().unwrap()).unwrap();
         let empty = w3abdhqtu_rs::Metadata::default();
         match text::from_text(&text::to_text(&back, |_| &empty), |_| &empty) {
-            // The text leaves out each field's `end` id, as each kind's own does.
-            Ok(t) if t.kinds.iter().flatten().count() == back.kinds.iter().flatten().count() => {}
-            Ok(_) => bad.push(format!("{}: kinds lost through text", folder.display())),
+            Ok(t) if t == back => {}
+            Ok(_) => bad.push(format!("{}: differs through text", folder.display())),
             Err(e) => bad.push(format!("{}: text: {:?}", folder.display(), &e[..e.len().min(2)])),
         }
         for (kind, bytes) in files {
